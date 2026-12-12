@@ -9,15 +9,14 @@
 name: Java CI with Maven
 
 on:
-  schedule:
-    # South Africa Standard Time is UTC+2 and does not observe daylight saving time.
-    # 05:00 SAST = 03:00 UTC.
-    - cron: "0 3 * * *"
   workflow_dispatch:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+
+  schedule:
+    - cron: "0 0 * * *"
 
 jobs:
   build:
